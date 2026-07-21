@@ -1,0 +1,285 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+  -webkit-font-smoothing: antialiased;
+}
+
+.text-muted {
+  color: var(--color-muted);
+}
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Commit header                                                       */
+/* ------------------------------------------------------------------ */
+.commit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.commit-header__left {
+  display: flex;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.commit-header__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.commit-header__avatar--fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--border);
+  color: var(--color-muted);
+  font-weight: 700;
+}
+
+.commit-header__main {
+  min-width: 0;
+}
+
+.commit-header__subject {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-header-size);
+  line-height: var(--text-header-line);
+  font-weight: var(--text-header-weight);
+  color: var(--color-body);
+}
+
+.commit-header__byline {
+  margin: 0.25rem 0 0;
+}
+
+.commit-header__byline strong {
+  font-weight: 700;
+}
+
+.commit-header__body {
+  margin: 0.5rem 0 0;
+  max-width: 42rem;
+  color: var(--color-body);
+  white-space: pre-wrap;
+}
+
+.commit-header__meta {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.commit-header__committed,
+.commit-header__ref {
+  margin: 0;
+}
+
+.commit-header__ref {
+  margin-top: 0.25rem;
+}
+
+.sha {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--text-link-mono-size);
+}
+
+.sha--commit {
+  color: var(--color-body);
+}
+
+.sha--parent {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+.sha--parent:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------ */
+/* File diff blocks                                                    */
+/* ------------------------------------------------------------------ */
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.file-diff__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.file-diff__path {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--text-link-mono-size);
+  color: var(--color-link);
+}
+
+.file-diff__toggle:hover .file-diff__path {
+  text-decoration: underline;
+}
+
+.file-diff__chevron-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.file-diff__chevron {
+  display: block;
+  transition: transform 0.12s ease;
+}
+
+/* Expanded: caret points down (as drawn). Collapsed: rotate to point right. */
+.file-diff__chevron-wrap.is-closed .file-diff__chevron {
+  transform: rotate(-90deg);
+}
+
+.file-diff__body {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow-x: auto;
+  background: var(--bg-white);
+}
+
+/* ------------------------------------------------------------------ */
+/* Diff table                                                          */
+/* ------------------------------------------------------------------ */
+.diff {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  /* Figma "Monospace" style is Courier New *Bold*. */
+  font-weight: 700;
+  font-size: var(--text-mono-size);
+  line-height: 1.5;
+}
+
+.diff-row td {
+  padding: 0;
+  vertical-align: top;
+}
+
+.diff-ln {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+  padding: 0 0.5rem;
+  color: var(--color-code-secondary);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.diff-ln--base {
+  padding-left: 0.75rem;
+}
+
+.diff-marker {
+  width: 1ch;
+  text-align: center;
+  padding: 0 0.25rem;
+  color: var(--color-code-secondary);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.diff-code {
+  width: 100%;
+  padding-right: 1rem;
+  color: var(--color-code-primary);
+  white-space: pre;
+  tab-size: 4;
+}
+
+/* Row backgrounds */
+.diff-row--context td {
+  background: var(--bg-white);
+}
+
+.diff-row--add td {
+  background: var(--bg-add);
+}
+
+.diff-row--del td {
+  background: var(--bg-del);
+}
+
+.diff-row--meta td {
+  background: var(--bg-white);
+  color: var(--color-muted);
+}
+
+.diff-row--hunk .diff-hunk-header {
+  background: var(--bg-hunk);
+  color: var(--color-code-secondary);
+  padding: 0.15rem 0.75rem;
+  white-space: pre;
+}
+
+.diff-empty {
+  padding: 0.5rem 0.75rem;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* States                                                              */
+/* ------------------------------------------------------------------ */
+.error-box {
+  border: 1px solid var(--bg-del);
+  background: var(--bg-del);
+  color: var(--color-body);
+  padding: 1rem 1.25rem;
+  border-radius: 4px;
+}
+
+.error-box p {
+  margin: 0.5rem 0 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Responsive                                                          */
+/* ------------------------------------------------------------------ */
+@media (max-width: 720px) {
+  .commit-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .commit-header__meta {
+    text-align: left;
+  }
+}

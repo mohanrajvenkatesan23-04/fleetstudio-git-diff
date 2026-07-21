@@ -1,0 +1,25 @@
+{
+  "name": "fleetstudio-git-diff",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack app that displays a GitHub commit and its diff, per the FS Dev Git-Diff API spec.",
+  "author": "Mohanraj Venkatesan",
+  "license": "MIT",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "start": "concurrently -n server,client -c blue,green \"npm:start:server\" \"npm:start:client\"",
+    "start:server": "npm start --workspace server",
+    "start:client": "npm start --workspace client",
+    "build": "npm run build --workspace client",
+    "test": "npm test --workspace server && npm test --workspace client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

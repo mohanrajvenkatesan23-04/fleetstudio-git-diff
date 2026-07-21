@@ -1,0 +1,29 @@
+/* Design tokens extracted from the Figma spec (FS-PG-FS-II-JS). */
+:root {
+  /* Text colors */
+  --color-body: #39496a;
+  --color-muted: #6D727C;
+  --color-link: #1c7cd6;
+  --color-code-primary: #657b83;
+  --color-code-secondary: #6078a9;
+
+  /* Background colors */
+  --bg-page: #fbfdff;
+  --bg-white: #ffffff;
+  --bg-add: #d8ffcb;
+  --bg-del: #ffe4e9;
+  --bg-hunk: #f8fbff;
+  --border: #e7ebf1;
+
+  /* Typography */
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-mono: 'Courier New', Courier, monospace;
+
+  --text-body-size: 14px;
+  --text-body-line: 20px;
+  --text-header-size: 16px;
+  --text-header-line: 24px;
+  --text-header-weight: 600;
+  --text-mono-size: 12px;
+  --text-link-mono-size: 13px;
+}
